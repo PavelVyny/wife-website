@@ -5,8 +5,10 @@
   "verifier_model": "sonnet",
   "commit_docs": true,
   "parallelization": true,
-  "branching_strategy": "none",
   "milestone_version": "v1.0",
   "milestone_name": "milestone",
-  "milestone_slug": "milestone"
+  "milestone_slug": "milestone",
+  "git": {
+    "branching_strategy": "none"
+  }
 }
