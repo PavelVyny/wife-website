@@ -32,13 +32,7 @@
 | 03   | (pending) | Planned | 1 | 0 |
 | 04   | Rebuild vinok page with shared components | Complete | 1 | 1 |
 
-### Phase 05: Calendar and no-payment booking for master classes
+<!-- Calendar/booking (offline master classes, Romania, EN/RO) was scoped here as Phase 05
+     on 2026-07-05, then split out into a separate standalone project + domain
+     (D:/projects/Daria/floralab-calendar). See that repo's .planning for its spec/plan. -->
 
-**Goal:** [To be planned]
-**Requirements**: TBD
-**Depends on:** Phase TBD
-**Plans:** 0 plans
-
-Plans:
-
-- [ ] TBD (run /gsd:plan-phase 05 to break down)
