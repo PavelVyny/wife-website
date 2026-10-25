@@ -1,0 +1,99 @@
+---
+// Student reviews: ready-made screenshot cards from Daria (chat messages with
+// photos of finished work). Swipe strip on phones, masonry on wider screens;
+// tapping a card opens it full size, since the text is small in the strip.
+const reviews = [
+  { src: '/images/reviews/review-1.webp', w: 1254, h: 1254, alt: '«Здравствуйте, делюсь итогом» — геометричний флораріум учениці з пагодою, сукулентами та мохом' },
+  { src: '/images/reviews/review-2.webp', w: 1254, h: 1254, alt: 'Відгук: «Хочу щиро подякувати тобі за курс зі створення флораріумів. Отримана інформація була дуже корисною»' },
+  { src: '/images/reviews/review-3.webp', w: 1254, h: 1254, alt: 'Відгук: «Щовечора ставлю його під фітолампу… Він мені настрій підіймає!»' },
+  { src: '/images/reviews/review-4.webp', w: 1254, h: 1254, alt: 'Відгук: «Завдяки саме Вашому майстер-класу я створила свій перший флораріум!»' },
+  { src: '/images/reviews/review-5.webp', w: 1024, h: 1536, alt: 'Відгук: «Я тут трохи надихнулась вашим майстер-класом…» — фото двох флораріумів учениці' },
+  { src: '/images/reviews/review-6.webp', w: 1024, h: 1536, alt: 'Відгук: «Ви мене надихнули на композиції у скляних вазах» — фото трьох композицій із сукулентами' },
+  { src: '/images/reviews/review-7.webp', w: 1122, h: 1402, alt: 'Відгук: «Випадково закохалась у сукуленти… купила Ваш курс» — фото композиції із сукулентів' },
+  { src: '/images/reviews/review-8.webp', w: 1122, h: 1402, alt: 'Відгук: «Дякую за майстер клас, все доступно, покроково і зрозуміло. Рекомендую, не пошкодуєте»' },
+  { src: '/images/reviews/review-9.webp', w: 1536, h: 1024, alt: 'Відгук: «Мені дуже допомогли ваші матеріали, все наглядно і дохідливо. Успіхів Вам і удачі»' },
+];
+---
+
+<section id="reviews" class="bg-white px-[9.75px] pt-[6px] pb-[24px] md:px-8 md:pb-[40px] lg:pb-[56px] scroll-mt-[100px]">
+  <div class="max-w-[1280px] mx-auto">
+    {/* Heading: same two-pill shape as the image banners of the other sections */}
+    <div class="reveal flex justify-center mb-[18px] md:mb-[32px]">
+      <h2 class="relative flex flex-col font-heading uppercase text-white leading-none">
+        <span class="self-start rounded-full bg-[#003B1C] px-[22px] py-[12px] text-[26px] tracking-[0.18em] md:px-[34px] md:py-[16px] md:text-[40px]">Відгуки</span>
+        <span class="self-end -mt-[10px] ml-[56px] rounded-full bg-[#7cab06] px-[22px] py-[12px] text-[26px] tracking-[0.18em] md:ml-[96px] md:-mt-[14px] md:px-[34px] md:py-[16px] md:text-[40px]">учнів</span>
+      </h2>
+    </div>
+
+    <div class="reveal flex gap-[12px] overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-[6px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:block md:columns-2 md:gap-[20px] md:overflow-visible lg:columns-3 lg:gap-[24px]">
+      {reviews.map((r, i) => (
+        <button
+          type="button"
+          class="review-card shrink-0 snap-start overflow-hidden rounded-[24px] bg-[#FEFDF9] h-[300px] max-w-[82vw] md:max-w-none md:h-auto md:w-full md:mb-[20px] lg:mb-[24px] md:break-inside-avoid"
+          style={`aspect-ratio: ${r.w} / ${r.h};`}
+          data-index={i}
+          aria-label={`Відкрити відгук ${i + 1} з ${reviews.length}`}
+        >
+          <img src={r.src} alt={r.alt} width={r.w} height={r.h} loading="lazy" decoding="async" class="block h-full w-full object-contain" />
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <dialog id="reviews-lightbox" class="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/80">
+    <div class="relative flex items-center justify-center w-screen h-[100dvh] p-[12px]">
+      <img id="reviews-lightbox-img" src={reviews[0].src} alt="" width={reviews[0].w} height={reviews[0].h} class="max-h-full max-w-full w-auto h-auto rounded-[16px] object-contain" />
+      <button type="button" data-lb="close" class="absolute top-[12px] right-[12px] flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white/90 text-[24px] text-[#003B1C]" aria-label="Закрити">×</button>
+      <button type="button" data-lb="prev" class="absolute left-[12px] top-1/2 -translate-y-1/2 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white/90 text-[24px] text-[#003B1C]" aria-label="Попередній відгук">‹</button>
+      <button type="button" data-lb="next" class="absolute right-[12px] top-1/2 -translate-y-1/2 flex h-[44px] w-[44px] items-center justify-center rounded-full bg-white/90 text-[24px] text-[#003B1C]" aria-label="Наступний відгук">›</button>
+    </div>
+  </dialog>
+</section>
+
+<script define:vars={{ reviews }}>
+  const dlg = document.getElementById('reviews-lightbox');
+  const img = document.getElementById('reviews-lightbox-img');
+  let index = 0;
+  let touchX = null;
+
+  function show(i) {
+    index = (i + reviews.length) % reviews.length;
+    const r = reviews[index];
+    img.src = r.src;
+    img.alt = r.alt;
+    img.width = r.w;
+    img.height = r.h;
+  }
+
+  document.querySelectorAll('.review-card').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      show(Number(btn.dataset.index));
+      document.documentElement.style.overflow = 'hidden';
+      dlg.showModal();
+    });
+  });
+
+  dlg.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+  });
+
+  dlg.addEventListener('click', (e) => {
+    const action = e.target.closest('[data-lb]')?.dataset.lb;
+    if (action === 'prev') show(index - 1);
+    else if (action === 'next') show(index + 1);
+    else if (action === 'close' || e.target !== img) dlg.close();
+  });
+
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  dlg.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) show(dx < 0 ? index + 1 : index - 1);
+  });
+</script>
