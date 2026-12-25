@@ -100,15 +100,20 @@ const banner = bannerImg || '/images/masterclass/pricing-banner.webp';
         </div>
 
         {/* CTA button */}
-        <div class="flex justify-center mb-[32px] reveal">
+        <div class="flex flex-col items-center gap-[14px] mb-[32px] reveal">
           <a
             href={purchaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             data-course={course}
             data-buy-now-cta
-            class="pricing-cta-btn inline-flex px-[30px] py-[16px] bg-[#7fac00] text-white rounded-full font-heading text-[23px]"
+            class="pricing-cta-btn inline-flex justify-center text-center px-[30px] py-[16px] bg-[#7fac00] text-white rounded-full font-heading text-[23px]"
           >
             {ctaText}
           </a>
+          <p class="max-w-[340px] text-center text-black text-[16px] leading-[24px]">
+            Відкриється Telegram з готовим повідомленням. Я надішлю реквізити, а після оплати відкрию доступ.
+          </p>
         </div>
 
         {/* Benefits list */}
@@ -130,7 +135,7 @@ const banner = bannerImg || '/images/masterclass/pricing-banner.webp';
               <span class="flex-shrink-0 w-[28px] h-[28px] rounded-full flex items-center justify-center" style="background: #7fac00;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="white"/></svg>
               </span>
-              Майстер-клас доступний в Telegram одразу після оплати
+              Уроки в Telegram після підтвердження оплати
             </li>
           </ul>
         </div>

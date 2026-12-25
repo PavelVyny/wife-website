@@ -11,8 +11,10 @@ import ValueProps from '../components/ValueProps.astro';
 import CurriculumSection from '../components/CurriculumSection.astro';
 import CtaButton from '../components/CtaButton.astro';
 import FaqSection from '../components/FaqSection.astro';
+import { signupUrl } from '../lib/signup';
 
-const PURCHASE_URL = 'https://secure.wayforpay.com/payment/s9a66a008b60b';
+const PRICE = '450 грн';
+const PURCHASE_URL = signupUrl('Вінок зі стабілізованих рослин', PRICE);
 
 const valueCards = [
   {
@@ -51,7 +53,7 @@ const faqs = [
   },
   {
     q: 'Як можна оплатити майстер-клас?',
-    a: ['Оплату можна здійснити через банківський переказ на ФОП-рахунок.'],
+    a: ['Натисніть «Записатися на майстер-клас» і надішліть мені готове повідомлення в Telegram. Я напишу вам реквізити, а після оплати надішлю посилання на Telegram-бота з уроками та код доступу.'],
   },
   {
     q: 'Чи можу я навчатися, якщо ніколи не працював із рослинами?',
@@ -208,7 +210,7 @@ const curriculumLessons = [
   description="Покроковий онлайн майстер-клас зі створення декоративного вінка зі стабілізованих рослин. Без поливу та догляду."
   currentPath="/vinok-zi-stabilizovanih-roslin"
   purchaseUrl={PURCHASE_URL}
-  purchaseLabel="Придбати навчання"
+  purchaseLabel="Записатися на майстер-клас"
 >
 
   <MasterclassHero
@@ -261,9 +263,9 @@ const curriculumLessons = [
   />
 
   <PricingCta
-    price="450 грн"
+    price={PRICE}
     originalPrice="1500 грн"
-    ctaText="Придбати зараз"
+    ctaText="Записатися на майстер-клас"
     purchaseUrl={PURCHASE_URL}
     course="wreath"
     productImg1="/images/werth-3-max.webp"
