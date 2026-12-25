@@ -2,7 +2,6 @@
 // PricingCta — pricing section matching original WordPress site
 interface Props {
   price: string;
-  originalPrice?: string;
   ctaText: string;
   purchaseUrl: string;
   course: 'florarium' | 'paintings' | 'wreath';
@@ -11,7 +10,7 @@ interface Props {
   bannerImg?: string;
 }
 
-const { price, originalPrice, ctaText, purchaseUrl, course, productImg1, productImg2, bannerImg } = Astro.props;
+const { price, ctaText, purchaseUrl, course, productImg1, productImg2, bannerImg } = Astro.props;
 const img1 = productImg1 || '/images/masterclass/pricing-product-1.webp';
 const img2 = productImg2 || '/images/masterclass/pricing-product-2.webp';
 const banner = bannerImg || '/images/masterclass/pricing-banner.webp';
@@ -50,53 +49,14 @@ const banner = bannerImg || '/images/masterclass/pricing-banner.webp';
     {/* Desktop: 2-column grid (left=images, right=price+cta); Mobile: stacked price-first */}
     <div class="lg:grid lg:grid-cols-2 lg:gap-[40px] lg:items-start">
 
-      {/* RIGHT column in DOM first for mobile stacking — price, countdown, CTA, benefits */}
+      {/* RIGHT column in DOM first for mobile stacking — price, CTA, benefits */}
       <div class="lg:order-2">
         {/* Price display */}
-        <div class="flex flex-col items-center mb-[16px] reveal">
-          {originalPrice && (
-            <span class="inline-block bg-[#7b7b7b] text-white font-heading text-[22px] font-medium line-through px-[24px] py-[6px] rounded-[20px] mb-[-10px] z-10">
-              {originalPrice}
-            </span>
-          )}
+        <div class="flex flex-col items-center mb-[40px] reveal">
           <span class="inline-block bg-[#E63380] text-white font-heading text-[50px] md:text-[60px] px-[48px] py-[8px] rounded-[40px] relative">
             {price}
             <span class="absolute bottom-[-22px] right-[0px] text-[44px]">💸</span>
           </span>
-        </div>
-
-        {/* "Акційна пропозиція обмежена" */}
-        <div class="text-center mb-[24px] reveal">
-          <h2 class="font-heading text-black text-[26px] leading-[1.3]">
-            Акційна пропозиція<br/>
-            <span class="relative inline-block">
-              обмежена
-              <svg class="absolute left-0 w-full highlight-path" style="bottom: 3px; height: 16px; z-index: -1;" viewBox="0 0 500 150" preserveAspectRatio="none">
-                <path d="M14.4,111.6c0,0,202.9-33.7,471.2,0c0,0-194-8.9-397.3,24.7c0,0,141.9-5.9,309.2,0"
-                  fill="none" stroke="#E63380" stroke-width="52" stroke-linecap="round"/>
-              </svg>
-            </span>
-          </h2>
-        </div>
-
-        {/* Countdown timer */}
-        <div class="flex justify-center gap-[10px] md:gap-[12px] mb-[32px] reveal" id="countdown-timer">
-          <div class="countdown-item">
-            <span class="countdown-number" id="cd-days">14</span>
-            <span class="countdown-label">Днів</span>
-          </div>
-          <div class="countdown-item">
-            <span class="countdown-number" id="cd-hours">00</span>
-            <span class="countdown-label">Годин</span>
-          </div>
-          <div class="countdown-item">
-            <span class="countdown-number" id="cd-minutes">00</span>
-            <span class="countdown-label">Хвилин</span>
-          </div>
-          <div class="countdown-item">
-            <span class="countdown-number" id="cd-seconds">00</span>
-            <span class="countdown-label">Секунд</span>
-          </div>
         </div>
 
         {/* CTA button */}
@@ -119,12 +79,6 @@ const banner = bannerImg || '/images/masterclass/pricing-banner.webp';
         {/* Benefits list */}
         <div class="reveal mb-[32px] lg:mb-0">
           <ul class="space-y-[20px] px-[14px] md:px-0">
-            <li class="text-black text-[18px] leading-[28px] flex gap-[12px] items-center font-heading font-medium">
-              <span class="flex-shrink-0 w-[28px] h-[28px] rounded-full flex items-center justify-center" style="background: #F3237D;">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="white"/></svg>
-              </span>
-              Акційна пропозиція обмежена в часі
-            </li>
             <li class="text-black text-[18px] leading-[28px] flex gap-[12px] items-center font-heading font-medium">
               <span class="flex-shrink-0 w-[28px] h-[28px] rounded-full flex items-center justify-center" style="background: #7fac00;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="white"/></svg>
@@ -225,47 +179,6 @@ const banner = bannerImg || '/images/masterclass/pricing-banner.webp';
     }
   }
 
-  .countdown-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #00401e;
-    border-radius: 25px;
-    width: 76px;
-    height: 86px;
-    border: 2px solid #00401e;
-  }
-  @media (min-width: 400px) {
-    .countdown-item {
-      width: 82px;
-      height: 92px;
-    }
-  }
-  @media (min-width: 768px) {
-    .countdown-item {
-      width: 106px;
-      height: 110px;
-    }
-  }
-  .countdown-number {
-    font-family: 'Tenor Sans', sans-serif;
-    font-size: 36px;
-    color: white;
-    line-height: 1;
-  }
-  @media (min-width: 768px) {
-    .countdown-number {
-      font-size: 42px;
-    }
-  }
-  .countdown-label {
-    font-family: 'Tenor Sans', sans-serif;
-    font-size: 13px;
-    color: white;
-    margin-top: 4px;
-  }
-
   @keyframes pinkPulse {
     0%, 100% {
       box-shadow: 0 8px 24px rgba(127, 172, 0, 0.35);
@@ -299,65 +212,6 @@ const banner = bannerImg || '/images/masterclass/pricing-banner.webp';
 </style>
 
 <script is:inline>
-  // 14-day rolling countdown timer
-  // Resets every 13 days so it never hits 0
-  (function() {
-    var CYCLE_DAYS = 14;
-    var RESET_AT_DAYS = 1; // reset when 1 day left
-
-    function getTargetTime() {
-      var stored = localStorage.getItem('countdown_target');
-      var now = Date.now();
-
-      if (stored) {
-        var target = parseInt(stored, 10);
-        var remaining = target - now;
-        // If expired or less than 1 day left, reset
-        if (remaining <= RESET_AT_DAYS * 24 * 60 * 60 * 1000) {
-          target = now + CYCLE_DAYS * 24 * 60 * 60 * 1000;
-          localStorage.setItem('countdown_target', target.toString());
-        }
-        return target;
-      } else {
-        var target = now + CYCLE_DAYS * 24 * 60 * 60 * 1000;
-        localStorage.setItem('countdown_target', target.toString());
-        return target;
-      }
-    }
-
-    var target = getTargetTime();
-
-    function pad(n) { return n < 10 ? '0' + n : n.toString(); }
-
-    function update() {
-      var now = Date.now();
-      var diff = target - now;
-
-      if (diff <= 0) {
-        target = getTargetTime();
-        diff = target - now;
-      }
-
-      var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      var seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      var daysEl = document.getElementById('cd-days');
-      var hoursEl = document.getElementById('cd-hours');
-      var minutesEl = document.getElementById('cd-minutes');
-      var secondsEl = document.getElementById('cd-seconds');
-
-      if (daysEl) daysEl.textContent = pad(days);
-      if (hoursEl) hoursEl.textContent = pad(hours);
-      if (minutesEl) minutesEl.textContent = pad(minutes);
-      if (secondsEl) secondsEl.textContent = pad(seconds);
-    }
-
-    update();
-    setInterval(update, 1000);
-  })();
-
   // Analytics tracking
   document.querySelectorAll('[data-buy-now-cta]').forEach(function(cta) {
     cta.addEventListener('click', function() {
