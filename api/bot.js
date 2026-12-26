@@ -22,7 +22,7 @@ const FIELDS = {
 };
 const PROMPT = 'Пришли ответом на это сообщение новое значение. Поле: ';
 
-const token = () => process.env.SALES_BOT_TOKEN ?? '';
+const token = () => (process.env.SALES_BOT_TOKEN ?? '').trim();
 const webhookSecret = () => createHash('sha256').update(`webhook:${token()}`).digest('hex');
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -33,7 +33,7 @@ async function tg(method, params = {}) {
     body: JSON.stringify(params),
   });
   const data = await res.json();
-  if (!data.ok) throw new Error(`${method}: ${data.description}`);
+  if (!data.ok) throw Object.assign(new Error(`${method}: ${data.description}`), { fromTelegram: true });
   return data.result;
 }
 
@@ -326,6 +326,9 @@ export async function GET() {
     return Response.json({ ok: true, bot: me.username });
   } catch (error) {
     console.error(error.message);
-    return Response.json({ ok: false, reason: 'Telegram refused, check the token' }, { status: 502 });
+    // Only Telegram's own text goes out: other errors could quote the URL with the token.
+    const reason = error.fromTelegram ? error.message : 'request failed';
+    const looksValid = /^\d+:[\w-]{35}$/.test(token());
+    return Response.json({ ok: false, reason, looksValid }, { status: 502 });
   }
 }
