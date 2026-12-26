@@ -12,9 +12,10 @@ import CurriculumSection from '../components/CurriculumSection.astro';
 import CtaButton from '../components/CtaButton.astro';
 import FaqSection from '../components/FaqSection.astro';
 import { signupUrl } from '../lib/signup';
+import { CLASSES } from '../lib/classes.js';
 
-const PRICE = '450 грн';
-const PURCHASE_URL = signupUrl('Створення флораріуму', PRICE);
+const PRICE = CLASSES.florarium.price;
+const PURCHASE_URL = signupUrl('florarium');
 
 const valueCards = [
   {
@@ -55,7 +56,7 @@ const faqs = [
   },
   {
     q: 'Як можна оплатити майстер-клас?',
-    a: ['Натисніть «Записатися на майстер-клас» і надішліть мені готове повідомлення в Telegram. Я напишу вам реквізити, а після оплати надішлю посилання на Telegram-бота з уроками та код доступу.'],
+    a: ['Натисніть «Записатися на майстер-клас» і в Telegram-боті, що відкриється, натисніть «Почати». Бот надішле реквізити. Після оплати надішліть йому квитанцію: я перевірю оплату, і ви отримаєте посилання на уроки та пароль.'],
   },
   {
     q: 'Чи можу я навчатися, якщо ніколи не працював із рослинами?',

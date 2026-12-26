@@ -1,8 +1,9 @@
-// Classes are paid for by hand: the button opens a chat with Daria with a
-// ready message, she sends the payment details, then the bot link and code.
-const TELEGRAM = 'kam4633';
+import { CLASSES } from './classes.js';
 
-export function signupUrl(className: string, price: string): string {
-  const text = `Вітаю! Хочу на майстер-клас «${className}» за ${price}. Надішліть, будь ласка, реквізити для оплати.`;
-  return `https://t.me/${TELEGRAM}?text=${encodeURIComponent(text)}`;
+// Sign-ups go to the sales bot (api/bot.js): it sends the payment details,
+// takes the receipt, and gives access once Daria approves.
+export const SALES_BOT_URL = 'https://t.me/Floralab_education_bot';
+
+export function signupUrl(key: keyof typeof CLASSES): string {
+  return `${SALES_BOT_URL}?start=${key}`;
 }
